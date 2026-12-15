@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puerto Galera – My Favorite Place</title>
+
+  <style>
+    :root {
+      --green: #2f5d3a;
+      --green-dark: #1f4128;
+      --green-light: #e6f0e6;
+      --cream: #f7f3e8;
+      --accent: #e0a526;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: var(--cream);
+    }
+
+    /* ---------- Header: logo left, title + links right ---------- */
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "logo title nav"
+        "logo sub   nav";
+      align-items: center;
+      column-gap: 20px;
+      padding: 10px 30px;
+      color: #fff;
+      background: var(--green);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .logo {
+      grid-area: logo;
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: var(--green-light);
+    }
+
+    header h1 {
+      grid-area: title;
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      grid-area: sub;
+      margin: 0;
+    }
+
+    nav {
+      grid-area: nav;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 14px;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #fff;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--green-dark);
+    }
+
+    /* ---------- Layout ---------- */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 30px 0;
+      border-bottom: 1px solid #ccc;
+    }
+
+    h2 {
+      color: var(--green);
+    }
+
+    /* ---------- Home: image left, text right ---------- */
+    #home {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+      align-items: start;
+    }
+
+    #home h2 {
+      grid-column: 1 / -1;
+    }
+
+    #home p:not(.welcome) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .featured {
+      grid-column: 1;
+      grid-row: 2 / 4;
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border: 2px solid var(--green);
+      background: var(--green-light);
+    }
+
+    .welcome {
+      grid-column: 2;
+      grid-row: 3;
+      font-weight: bold;
+    }
+
+    /* ---------- Gallery ---------- */
+    .grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+    }
+
+    figure {
+      margin: 0;
+      border: 2px solid var(--green);
+      background: var(--green-light);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    /* Hover effect */
+    figure:hover img {
+      opacity: 0.6;
+    }
+
+    figcaption {
+      padding: 6px;
+      text-align: center;
+      font-weight: bold;
+      color: var(--green-dark);
+      background: #fff;
+      border-top: 2px solid var(--green);
+    }
+
+    /* ---------- Contact form ---------- */
+    form {
+      max-width: 500px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 6px;
+      font: inherit;
+      border: 1px solid var(--green);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    button {
+      margin: 12px 8px 0 0;
+      padding: 6px 18px;
+      font: inherit;
+      color: #fff;
+      background: var(--green);
+      border: 1px solid var(--green-dark);
+      cursor: pointer;
+    }
+
+    button:hover {
+      color: var(--green-dark);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 15px;
+      text-align: center;
+      color: #fff;
+      background: var(--green-dark);
+      border-top: 4px solid var(--accent);
+    }
+
+    footer p {
+      margin: 3px 0;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      header {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+          "logo title"
+          "logo sub"
+          "nav  nav";
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      #home {
+        display: block;
+      }
+
+      .featured {
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+  
+    <img class="logo" src="pfp.jpg" alt="PG">
+    <h1>Puerto Galera</h1>
+    <p>Where the Sea Meets Adventure</p>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home">
+      <h2>Home</h2>
+
+      <p>
+        Welcome to my page on Puerto Galera, my favorite place that includes cool weather,
+        fresh air, locations to hop to, and new people to meet!
+      </p>
+
+      <img class="featured" src="Puerto Galera.jpg" alt="Puerto Galera">
+
+      <p class="welcome">
+        A Visit of Puerto Galera!
+      </p>
+
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+
+      <article>
+        <p>
+          <strong>Location.</strong> Puerto Galera is a coastal
+          municipality in the province of Oriental Mindoro (MIMAROPA region)
+          on the northern tip of Mindoro Island in the Philippines.
+          It sits along the southern edge of the Verde Island Passage,
+          about 130 km south of Metro Manila.
+        </p>
+
+        <p>
+          <strong>History.</strong> Puerto Galera, a coastal town in Oriental Mindoro,
+          began as a pre-colonial trading hub and later became a Spanish naval
+          station and the first provincial capital of Mindoro.
+        </p>
+
+        <p>
+          <strong>Why I like it.</strong> It feels like a reset button. Honestly,
+          it's one of the location before I truly changed my life around. I was Honestly
+          not grateful back then. Until something changed. Plus, this place is where I actually
+          first got hit on (haha).
+        </p>
+      </article>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+
+      <ul class="grid">
+        <li>
+          <figure>
+            <img src="whitebeach-slr-e1519190464469.jpg" alt="Infamous White Beach" onerror="this.style.visibility='hidden'">
+            <figcaption>White Beach</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="diving1.jpg" alt="Diving" onerror="this.style.visibility='hidden'">
+            <figcaption>Dive</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="Beach hopping.jpg" alt="Beach hopping" onerror="this.style.visibility='hidden'">
+            <figcaption>Beach Hopping</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="banana boat.jpg" alt="Banana boat" onerror="this.style.visibility='hidden'">
+            <figcaption>Banana Boat</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="fire dancing.jpg" alt="Fire dance" onerror="this.style.visibility='hidden'">
+            <figcaption>Fire Dancing</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="Family picture.jpg" alt="Family picture" onerror="this.style.visibility='hidden'">
+            <figcaption>Family Picture</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Gmail: @RolandBelarmente@gmail.com</strong></p>
+    <p><strong>Number: 0994 628 1196</strong></p>
+    <p><strong>Year: 2026</strong></p>
+    <p><strong>Copyrighted by: Roland Mar L. Belarmente</strong></p>
+  </footer>
+</body>
+</html>
